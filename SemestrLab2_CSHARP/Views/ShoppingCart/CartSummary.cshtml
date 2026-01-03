@@ -1,0 +1,14 @@
+﻿@inject MusicStoreEntities Db
+
+@{
+    var cart = ShoppingCart.GetCart(Context);
+    var count = cart.GetCount();
+}
+
+@Html.ActionLink(
+    "Cart(" + count + ")",
+    "Index",
+    "ShoppingCart",
+    routeValues: null,
+    htmlAttributes: new { id = "cart-status" }
+)
